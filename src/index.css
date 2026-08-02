@@ -1,0 +1,37 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body { font-family: 'Inter', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+}
+
+@layer components {
+  .glass { @apply bg-white/70 dark:bg-slate-900/70 backdrop-blur-xl border border-white/20 dark:border-slate-700/50; }
+  .card { @apply bg-white dark:bg-slate-900 rounded-2xl shadow-card border border-slate-100 dark:border-slate-800; }
+  .card-hover { @apply transition-all duration-300 hover:shadow-card-hover hover:-translate-y-1; }
+  .btn-primary { @apply bg-emerald-500 hover:bg-emerald-600 text-white font-semibold px-6 py-3 rounded-xl transition-all duration-200 hover:shadow-emerald active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed inline-flex items-center no-underline cursor-pointer border-none; }
+  .btn-secondary { @apply bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 font-semibold px-6 py-3 rounded-xl transition-all duration-200 active:scale-[0.98] inline-flex items-center no-underline cursor-pointer border-none; }
+  .btn-outline { @apply border-2 border-emerald-500 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-950 font-semibold px-6 py-3 rounded-xl transition-all duration-200 active:scale-[0.98] inline-flex items-center no-underline; }
+  .input { @apply w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition-all duration-200 text-sm; }
+  .label { @apply block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5; }
+  .badge { @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium; }
+  .gradient-text { @apply bg-gradient-to-r from-emerald-500 to-teal-400 bg-clip-text text-transparent; }
+  .section-title { @apply text-3xl md:text-4xl font-bold text-slate-900 dark:text-white; }
+  .nav-link { @apply text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white font-medium transition-colors duration-200 no-underline; }
+  .stat-card { @apply card p-6 card-hover; }
+  .sidebar-link { @apply flex items-center gap-3 px-4 py-3 rounded-xl text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white transition-all duration-200 font-medium no-underline; }
+  .sidebar-link.active { @apply bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-400; }
+  .skeleton { @apply bg-gradient-to-r from-slate-200 via-slate-100 to-slate-200 dark:from-slate-800 dark:via-slate-700 dark:to-slate-800 bg-[length:200%_100%] animate-shimmer rounded-lg; }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgb(203 213 225); border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover { background: rgb(148 163 184); }
